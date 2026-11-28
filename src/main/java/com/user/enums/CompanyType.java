@@ -1,0 +1,7 @@
+package com.user.enums;
+
+public enum CompanyType {
+    CONSULTANT, // ADMIN,DEVELOPER,
+    NORMAL, //ADMIN,DEVELOPER,HR,MANAGER
+    LARGE //ADMIN,DEVELOPER,HR,MANAGER, MULTIPLE ROLES
+}
