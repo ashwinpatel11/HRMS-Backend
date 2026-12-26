@@ -64,6 +64,7 @@ public class CompanyService {
         UserResponseDto userResponseDto = userService.addEmp(userRequestDto, existingCompany.getId() != null ? existingCompany.getId() : 0);
         existingCompany.setUser(userService.getSingleUser(userResponseDto.id()));
         companyRepository.save(existingCompany);
+        roleRepository.saveAll(roleList);
         return "Company Data Save";
     }
 
