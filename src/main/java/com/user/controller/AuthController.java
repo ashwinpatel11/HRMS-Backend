@@ -18,6 +18,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin("https://hrms-frontend-xe2x.onrender.com")
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
