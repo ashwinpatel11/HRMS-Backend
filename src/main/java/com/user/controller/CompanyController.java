@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@CrossOrigin("https://hrms-frontend-xe2x.onrender.com")
+
 @AllArgsConstructor
 @RestController
 @RequestMapping("/company")
