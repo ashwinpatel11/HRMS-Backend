@@ -16,6 +16,8 @@ import com.user.repository.CompanyRepository;
 import com.user.repository.RoleRepository;
 import com.user.service.CompanyService;
 import lombok.AllArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,6 +32,7 @@ public class CompanyService {
     private final RoleRepository roleRepository;
     private final UserService userService;
     private final CommonUtil commonUtil;
+    private static final Logger logger = LoggerFactory.getLogger(CompanyService.class);
 
 
     public String createCompany(CompanyDto companyDto) {
@@ -78,10 +81,11 @@ public class CompanyService {
 
     public List<CompanyDto> getAllCompanies() {
         User loggedInUser = commonUtil.getLoggedInUser();
+        logger.info("getAllCompany started");
         if (!loggedInUser.getRole().equals(UserRole.SUPER_ADMIN.name())) {
             throw new CustomException(Message.You_Do_Not_Have_Permission.name());
         }
-
+        logger.info("getAllUser ended");
         return companyRepository.findAll()
                 .stream()
                 .map(c -> {

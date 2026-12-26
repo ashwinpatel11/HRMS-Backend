@@ -15,6 +15,8 @@ import com.user.repository.ImageRepository;
 import com.user.repository.PersonalDetailRepository;
 import com.user.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -40,6 +42,9 @@ public class UserService {
 
     private final CommonUtil commonUtil;
     private final ImageRepository imageRepository;
+
+    private static final Logger logger = LoggerFactory.getLogger(UserService.class);
+
 
     public UserResponseDto addEmp(UserRequestDto userRequestDto, long companyId) {
         User loggedInUser = commonUtil.getLoggedInUser();
@@ -93,6 +98,7 @@ public class UserService {
 
     public List<User> getAllUser() {
         User loggedInUser = commonUtil.getLoggedInUser();
+        logger.info("getAllUser started");
         if (!(loggedInUser.getRole().equals(UserRole.SUPER_ADMIN.name()) || loggedInUser.getRole().equals(UserRole.ADMIN.name()) || loggedInUser.getRole().equals(UserRole.HR.name()))) {
             throw new CustomException(Message.You_Do_Not_Have_Permission.name());
         }
@@ -106,6 +112,7 @@ public class UserService {
         if (userList.isEmpty()) {
             throw new CustomException(Message.User_Not_Found.name());
         }
+        logger.info("getAllUser ended");
         return userList;
     }
 
