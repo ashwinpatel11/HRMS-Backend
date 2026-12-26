@@ -65,7 +65,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:3000","http://localhost:8081", "http://172.21.25.230","https://hrms-frontend-xe2x.onrender.com"));
+        configuration.setAllowedOrigins(List.of("http://localhost:3000","http://localhost:8081", "http://172.21.25.230","https://hrms-frontend-xe2x.onrender.com","https://hrms-backend-l86o.onrender.com"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
