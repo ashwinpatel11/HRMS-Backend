@@ -47,11 +47,12 @@ public class AttendanceService {
 
     public String signOut() {
         User loggedInUser = commonUtil.getLoggedInUser();
+        ZoneId indiaZone = ZoneId.of("Asia/Kolkata");
         Attendance attendance = attendanceRepository.findByEmpIdAndLocalDate(loggedInUser.getId(), LocalDate.now());
         if (attendance.getOutTime() != null) {
             throw new CustomException(Message.You_are_Already_SingIn.name());
         }
-        attendance.setOutTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm")));
+        attendance.setOutTime(LocalDateTime.now(indiaZone).format(DateTimeFormatter.ofPattern("HH:mm")));
         Duration duration = Duration.between(attendance.getCreatedAt(), LocalDateTime.now());
         long hours = duration.toHours();
         long minutes = duration.toMinutes() % 60;
