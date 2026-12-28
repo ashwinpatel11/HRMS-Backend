@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,10 +33,11 @@ public class AttendanceService {
         if (attendance1 != null) {
             throw new CustomException(Message.You_are_Already_SingIn.name());
         }
+        ZoneId indiaZone = ZoneId.of("Asia/Kolkata");
         Attendance attendance = new Attendance();
         attendance.setEmpId(loggedInUser.getId());
-        attendance.setLocalDate(LocalDate.now());
-        attendance.setInTime(LocalDateTime.now().format(DateTimeFormatter.ofPattern("HH:mm")));
+        attendance.setLocalDate(LocalDate.now(indiaZone));
+        attendance.setInTime(LocalDateTime.now(indiaZone).format(DateTimeFormatter.ofPattern("HH:mm")));
         attendance.setStatus("PRESENT");
         attendance.setLatitude(location.latitude());
         attendance.setLongitude(location.longitude());
